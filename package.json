@@ -1,0 +1,20 @@
+{
+  "name": "taskflow",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TaskFlow — Aplicación de gestión de proyectos estilo Jira",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\"",
+    "dev:db:setup": "npm run db:setup && npm --prefix server run db:seed:dev",
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "build": "npm --prefix client run build",
+    "db:setup": "npm --prefix server run db:migrate && npm --prefix server run db:seed",
+    "typecheck": "concurrently \"npm --prefix client run typecheck\" \"npm --prefix server run typecheck\"",
+    "lint": "concurrently \"npm --prefix client run lint\" \"npm --prefix server run lint\"",
+    "test": "npm --prefix client run test"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

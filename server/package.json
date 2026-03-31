@@ -1,0 +1,50 @@
+{
+  "name": "taskflow-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "start": "tsx src/index.ts",
+    "build": "tsc --noEmit",
+    "db:create": "tsx src/db/create-db.ts",
+    "db:sync": "tsx src/db/sync-schema.ts",
+    "db:migrate": "npm run db:create && node --import tsx/esm node_modules/knex/bin/cli.js migrate:latest --knexfile src/db/knexfile.ts",
+    "db:migrate:rollback": "node --import tsx/esm node_modules/knex/bin/cli.js migrate:rollback --knexfile src/db/knexfile.ts",
+    "db:seed": "node --import tsx/esm node_modules/knex/bin/cli.js seed:run --knexfile src/db/knexfile.ts",
+    "db:seed:dev": "node --import tsx/esm node_modules/knex/bin/cli.js seed:run --knexfile src/db/knexfile-dev.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src/"
+  },
+  "dependencies": {
+    "archiver": "^7.0.1",
+    "bcrypt": "^5.1.1",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "exceljs": "^4.4.0",
+    "express": "^5.1.0",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "knex": "^3.1.0",
+    "multer": "^1.4.5-lts.1",
+    "nodemailer": "^6.9.16",
+    "pg": "^8.13.1",
+    "socket.io": "^4.8.1",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/bcrypt": "^6.0.0",
+    "@types/cookie-parser": "^1.4.10",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/multer": "^2.1.0",
+    "@types/node": "^25.5.0",
+    "eslint": "^9.17.0",
+    "nodemon": "^3.1.9",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3"
+  }
+}
